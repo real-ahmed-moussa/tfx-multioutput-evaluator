@@ -108,7 +108,7 @@ mae_values = []
 
 for key, value in data['metrics'].items():
     if key.endswith('>>mse'):
-        output_name = key.split('>>')[0]         # 'per_output>>{name}>>mse' → '{name}'
+        output_name = key.split('>>')[-2]        # 'per_output>>{name}>>mse' → '{name}'
         output_names.append(output_name)
         mse_values.append(value)
     elif key.endswith('>>mae'):
